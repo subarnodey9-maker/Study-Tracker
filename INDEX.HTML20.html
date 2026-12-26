@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>21 day study tracker</title>
+<meta name="claude:search" content="Study tracker for a 21-day first-semester B.Tech routine with timed blocks for lectures, revision, organizer and PYQ. Tick daily tasks and weekly syllabus topics to see what is done and what is left. Night-sky parallax design where the moon fills as you progress, a to-do list and progress checklist.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#000;--sky2:#062a78;--bg:#000;--panel:rgba(9,30,78,.65);--ink:#e9f1ff;--soft:#93abdd;--moon:#8cc2ff;--done:#4d9bff;--far:#0d2d74;--near:#06173f;--star:#d6e6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bg,.orb{position:fixed;z-index:-1;pointer-events:none}.bg{inset:0;background-image:radial-gradient(1px 1px at 40px 60px,#7fb0ff,transparent),radial-gradient(1.5px 1.5px at 170px 190px,#3d7bff,transparent);background-size:230px 260px}.bg.near{background-image:radial-gradient(2.5px 2.5px at 90px 120px,#a9ccff,transparent);background-size:310px 340px}
+.orb{border-radius:50%;background:radial-gradient(circle at 30% 30%,#2f7dff,#041236 55%,#000 75%);box-shadow:0 0 60px #0a3fae66}
+.stars2{position:absolute;inset:-300px 0 0;background:radial-gradient(2.5px 2.5px at 60px 80px,#fff,transparent),radial-gradient(60px 40px at 220px 200px,#1d5cff33,transparent);background-size:330px 290px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,summary b{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.hero{position:relative;height:88vh;min-height:560px;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2));text-align:center}
+.stars{position:absolute;inset:-300px 0 0;background:radial-gradient(1.5px 1.5px at 30px 40px,var(--star),transparent),radial-gradient(1px 1px at 130px 90px,var(--star),transparent),radial-gradient(2px 2px at 80px 170px,var(--star),transparent);background-size:190px 210px}
+.l{position:absolute;left:0;right:0;will-change:transform}
+.moon{top:36px}.moon svg{width:min(52vw,230px)}
+.title{top:300px;padding:0 20px;z-index:2}h1{font-size:clamp(2.2rem,8vw,4.4rem);line-height:1;margin:0 0 12px}
+.hill{bottom:-2px;left:-40px;right:-40px}label{border:1px solid var(--far)}.hill svg{display:block;width:100%;height:170px}
+main{max-width:720px;margin:auto;padding:24px 16px 60px;position:relative}
+h2{font-size:1.8rem;margin:36px 0 10px}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--far);border-radius:10px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#1464f4;color:#fff}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+label{display:flex;gap:12px;padding:12px 14px;background:var(--panel);border-radius:14px;margin:6px 0;cursor:pointer}
+input{width:20px;height:20px;flex:none;accent-color:var(--done)}
+input:checked+span{text-decoration:line-through;color:var(--done)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal button{padding:6px 0;position:relative;overflow:hidden}.cal i{position:absolute;left:0;bottom:0;height:5px;background:var(--done)}
+.cal .sel{outline:3px solid var(--ink)}
+summary{cursor:pointer;padding:12px 0;border-top:1px solid var(--far)}summary span{float:right;color:var(--soft)}
+p{color:var(--soft)}:focus-visible{outline:3px solid var(--done)}
+small{color:var(--soft)}label small{display:block}.meal{padding:8px 14px;color:var(--soft);border-left:3px solid var(--far);margin:6px 0}.meal small{margin-right:10px}.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{border:1px solid var(--far);padding:6px 8px;vertical-align:top;text-align:left;background:var(--panel)}td label{margin:0;padding:2px 0;background:none;border:0}td small{display:block}td button{padding:4px 8px;font-size:.8rem}.grp{background:var(--panel);border:1px solid var(--far);border-radius:14px;padding:8px 14px;margin:6px 0}.grp label{margin:4px 0;background:none;border:0;padding:4px 0}.grp b{display:block}</style></head><body>
+<div class="bg" data-p=".15"></div><div class="bg near" data-p=".45"></div>
+<div class="orb" data-p=".2" style="width:180px;height:180px;top:75vh;right:-60px"></div><div class="orb" data-p=".35" style="width:260px;height:260px;top:160vh;left:-120px"></div><div class="orb" data-p=".55" style="width:100px;height:100px;top:260vh;right:6%"></div>
+<header class="hero">
+<div class="l stars" data-s=".65" data-x="8"></div><div class="l stars2" data-s=".42" data-x="24"></div>
+<div class="l moon" data-s=".55" data-x="36"><svg viewBox="0 0 200 200" role="img" aria-label="Moon showing overall progress"><mask id="m"><rect width="200" height="200" fill="#fff"/><circle id="shade" cx="128" cy="90" r="90" fill="#000"/></mask><circle cx="100" cy="100" r="90" fill="var(--moon)" opacity=".14"/><circle cx="100" cy="100" r="90" fill="var(--moon)" mask="url(#m)"/></svg></div>
+<div class="l title" data-s=".32" data-x="-14"><h1>21 days<br>every topic done</h1><div id="stat">Loading your progress</div></div>
+<div class="l hill" data-s=".24" data-x="12"><svg viewBox="0 0 800 170" preserveAspectRatio="none"><path fill="var(--far)" d="M0 110Q150 20 320 90T620 70T800 80V170H0Z"/></svg></div>
+<div class="l hill" data-s=".12" data-x="24"><svg viewBox="0 0 800 170" preserveAspectRatio="none"><path fill="var(--near)" d="M0 170V120H40V90H90V130H130V75H170V115H260V135H300V85H350V125H470V145H540V90H600V125H660V70H700V120H760V100H800V170Z"/><path fill="#4d9bff" d="M52 102h7v7h-7zM142 88h7v7h-7zM155 104h7v7h-7zM315 98h7v7h-7zM555 104h7v7h-7zM674 84h7v7h-7zM674 102h7v7h-7z"/></svg></div>
+<div class="l hill" data-s="0"><svg viewBox="0 0 800 170" preserveAspectRatio="none"><path fill="var(--bg)" d="M0 140Q200 90 400 140T800 120V170H0Z"/></svg></div>
+</header>
+<main>
+<p id="save" aria-live="polite"></p>
+<div class="row"><button id="prev">Previous</button><h2 id="date" style="margin:0;font-size:1.3rem;text-align:center"></h2><button id="next">Next</button></div>
+<p id="info"></p><div id="today"></div>
+<h2>Your 21 days</h2><p>Columns run Sunday to Saturday. Tap a date to open it.</p><div class="cal" id="cal"></div>
+<h2>Syllabus tables</h2><p>Same modules, chapters and topics as the MAKAUT syllabus. Tick a topic here or in the day list below.</p>
+<div class="row" style="justify-content:flex-start" id="filter"><button data-f="all">All</button><button data-f="todo">To do</button><button data-f="done">Done</button></div>
+<div id="syl"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id), L=s=>s.split('|');
+const SYL={
+M:['Maths',[
+['I','Calculus of a Single Variable',9,L('Limits, continuity and differentiation (brief review)|Successive differentiation and Leibnitz’s theorem|Rolle’s theorem and the mean value theorems|Taylor’s and Maclaurin’s series with applications|Maxima and minima of a function of one variable|Definite and improper integrals|Reduction formulae (outline)')],
+['II','Calculus of Several Variables',9,L('Functions of several variables and partial derivatives|Total differential and error estimation|Chain rule|Euler’s theorem on homogeneous functions|Maxima and minima of a function of two variables|Lagrange multipliers (outline)')],
+['III','Multiple Integrals',8,L('Double integrals in Cartesian and polar coordinates|Change of order of integration|Area by double integration|Volume by integration|Idea of the triple integral')],
+['IV','Matrices and Linear Algebra',10,L('Rank of a matrix by elementary transformation|Consistency and solution of a linear system|Eigenvalues and eigenvectors|Cayley–Hamilton theorem and its use|Diagonalisation (outline)')]]],
+P:['Physics',[
+['I','Oscillations and Waves',8,L('Simple harmonic motion from the differential equation|Damped oscillations|Forced oscillations, resonance and quality factor|Coupled oscillators (outline)|Wave equation: travelling and standing waves|Superposition and beats|Doppler effect')],
+['II','Wave Optics',8,L('Interference: Young’s experiment|Thin films and Newton’s rings|Diffraction: single slit|Diffraction grating and its resolving power|Polarisation: Malus’ law|Double refraction, quarter- and half-wave plates|Laser (elements)|Optical fibre (elements)')],
+['III','Electromagnetism',8,L('Electrostatics and magnetostatics (review)|Gauss’s law|Faraday’s law|Ampère’s law and displacement current|Maxwell’s equations: integral and differential form|Electromagnetic wave in vacuum (outline)')],
+['IV','Quantum Physics',7,L('Failure of classical physics: photoelectric and Compton effects|de Broglie hypothesis and wave–particle duality|Uncertainty principle|Schrödinger equation|Particle in a box|Quantum numbers (outline)')],
+['V','Solid-State and Modern Physics',5,L('Free-electron theory of metals (outline)|Band theory: conductor, semiconductor, insulator|Intrinsic and extrinsic semiconductors|Superconductivity (brief)|Nanomaterials and their engineering use')]]],
+E:['BEE',[
+['I','Basics of Electrical Wiring and Safety',3,L('Electrical safety: effect of current, earthing|Protective devices: RCD, SFU, MCB, ELCB, MCCB|Types of wires and cables, Indian wiring practice|Types of batteries and their characteristics')],
+['II','Direct-Current Circuits',9,L('Circuit elements, V–I relations, independent and dependent sources|Kirchhoff’s voltage and current laws|Mesh and nodal analysis|Star–delta transformation|Superposition theorem|Thevenin’s and Norton’s theorems|Maximum power transfer theorem|Transient response of RL and RC circuits (outline)')],
+['III','Alternating-Current Circuits',8,L('Generation of AC; average, RMS, form and peak factors|Phasor representation|R, L, C and series and parallel RLC circuits|Real, reactive and apparent power; power factor|Series and parallel resonance|Balanced three-phase systems: star and delta|Three-phase power measurement (outline)')],
+['IV','Transformers and Rotating Machines',6,L('Single-phase transformer: construction, principle, equivalent circuit|Transformer losses, efficiency, regulation; auto-transformer|DC machines: construction, e.m.f. and torque equations|DC machines: excitation, characteristics and starting|Three-phase and single-phase AC motors|Stepper motor and brushless DC motor')],
+['V','Semiconductor Fundamentals and Diode Applications',7,L('Energy bands; insulators, conductors, semiconductors|Intrinsic and extrinsic semiconductors; drift and diffusion|p–n junction diode: bias and V–I characteristic|Breakdown: Zener and avalanche|Rectifiers: half-wave, full-wave, filters|Zener diode as a voltage regulator|LED and photodiode')],
+['VI','Transistors and Operational Amplifiers',11,L('BJT: structure, symbol, operation, modes|BJT CB, CE, CC characteristics, current gain, Early effect|Hybrid (h-parameter) model (outline)|JFET: structure, drain and transfer characteristics|MOSFET: construction, operation, drain characteristics|Ideal op-amp and open-loop characteristics|Inverting and non-inverting amplifier|Summing and difference amplifier')]]],
+A:['English',[
+['I','The Grammar and Vocabulary of Technical English',6,L('Parts of speech and sentence structure|Common errors; tense, voice and concord|Technical vocabulary: word-formation, precision of usage')],
+['II','Reading and Comprehension',6,L('Reading strategies: skimming, scanning, intensive reading|Comprehension of a technical passage|Note-making and summarising|Interpreting data in a table or figure')],
+['III','Technical Writing',8,L('The technical paragraph and coherence|Formal letter and e-mail|Memorandum|Technical report|Describing a process and an object|The abstract')],
+['IV','Listening, Speaking and Employability',6,L('Listening comprehension|Pronunciation and stress|Group discussion and interview|The presentation|Résumé and covering letter|Communication for the workplace')]]]};
+const BL={m1:['M',0,0,3],m2:['M',0,3,5],m3:['M',0,5,7],m4:['M',1,0,3],m5:['M',1,3,5],m6:['M',1,5,6],m7:['M',2,0,2],m8:['M',2,2,5],m9:['M',3,0,2],m10:['M',3,2,4],m11:['M',3,4,5],p1:['P',0,0,3],p2:['P',0,3,7],p3:['P',1,0,3],p4:['P',1,3,6],p5:['P',1,6,8],p6:['P',2,0,3],p7:['P',2,3,6],p8:['P',3,0,3],p9:['P',3,3,6],p10:['P',4,0,3],p11:['P',4,3,5],b1:['E',0,0,4],b2:['E',1,0,3],b3:['E',1,3,7],b4:['E',1,7,8],b5:['E',2,0,3],b6:['E',2,3,7],b7:['E',3,0,2],b8:['E',3,2,6],b9:['E',4,0,3],b10:['E',4,3,7],b11:['E',5,0,3],b12:['E',5,3,5],b13:['E',5,5,8],s0:['A',0,0,3],s1:['A',1,0,4],s2:['A',2,0,3],s3:['A',2,3,6],s4:['A',3,0,3],s5:['A',3,3,6]};
+const PLAN='m1 p1,b1 p2,m2 m3,b2 p3,m4 b3,p4 b4,m5 b5,p6 b6,m7 b7,p7 p5,m8 b8,p8 b9,m9 m6,b10 p9,m10 b11,p10 m11,b12 b13,- p11'.split(',').map(s=>s.split(' '));
+const ED=[2,5,9,12,15,17],MOCK=[['Maths','Physics'],['BEE','Maths'],['Physics','BEE']];
+const dt=n=>new Date(2026,11,27+n),fmt=(n,o)=>dt(n).toLocaleDateString('en-GB',o);
+const clock=m=>{const h=Math.floor((600+m)/60)%24;return(h%12||12)+':'+String((600+m)%60).padStart(2,'0')+' '+(h<12?'am':'pm')};
+const blk=id=>{if(!id||id==='-')return null;const[c,mi,a,b]=BL[id],m=SYL[c][1][mi],names=m[3].slice(a,b);return{c,names,ids:names.map((_,j)=>c+mi+'_'+(a+j)),head:`${SYL[c][0]}, Module ${m[0]}: ${m[1]}`}};
+const nmx=x=>x.names.join('; ')+' ('+SYL[x.c][0]+')',SQ='your starred questions from Days 1–17';
+function rows(n){
+ const pl=PLAN[n],ei=ED.indexOf(n),of=(d,j)=>PLAN[d]&&blk(PLAN[d][j]),T={};
+ if(pl){const A=blk(pl[0]),Bk=blk(pl[1]),rv=(d,j,x)=>'REVISION: '+(of(d,j)?nmx(of(d,j)):'Class 12 basics for '+nmx(x));
+  Object.assign(T,{r1:rv(n-1,0,A),r2:rv(n-1,1,Bk),v1:rv(n-3,0,A),v2:rv(n-3,1,Bk),l1:A?{...A,head:'LECTURE + NOTES: '+A.head}:{head:'BACKLOG: finish every topic still unticked in the syllabus tables below',ids:[],names:[]},l2:{...Bk,head:'LECTURE + NOTES: '+Bk.head},o1:'ORGANIZER: '+(A?nmx(A):SQ),o2:'ORGANIZER: '+nmx(Bk),p1:'PYQ: '+(A?nmx(A):SQ),p2:'PYQ: '+nmx(Bk)})}
+ else{const[a,b]=MOCK[n-18];Object.assign(T,{r1:`REVISION: ${a} formula sheet`,r2:`REVISION: ${b} formula sheet`,l1:`PAPER: ${a} full paper, 3 hours, timed`,l2:`PAPER: ${b} full paper, 3 hours, timed`,o1:'CHECK: mistakes in both papers, star every error',o2:`ORGANIZER: ${a} starred questions`,p1:`PYQ: ${b} starred questions`,p2:`PYQ: ${a} starred questions`,v1:`REVISION: ${a} weak list`,v2:`REVISION: ${b} weak list`})}
+ const B=[['r1',30],['r2',30],['l1',180],['Lunch',60],['Sleep, 2 hours',120],['l2',ei<0?180:90]];
+ if(ei>=0){const E=blk('s'+ei);T.e={...E,head:'ENGLISH: '+E.head.replace('English, ','')};B.push(['e',90])}
+ B.push(['o1',90],['Dinner and break',60],['o2',75],['p1',40],['p2',35],['v1',30],['v2',30]);
+ let t=0;return B.map(([i,d])=>{const x={time:clock(t)+' – '+clock(t+d),k:'y'+n};t+=d;const v=T[i];return!v?{...x,t:i,m:true}:v.head?{...x,...v}:{...x,i,t:v}})
+}
+let S={},store=null,ready=false,queue={},filter='all',open={};
+let day=Math.max(0,Math.min(20,Math.floor((Date.now()-3*36e5-dt(0))/864e5)));
+const on=(k,i)=>!!(S[k]&&S[k][i]);
+const chk=(k,i,t,x='')=>`<label><input type="checkbox" data-k="${k}" data-i="${i}" ${on(k,i)?'checked':''} ${ready?'':'disabled'}><span>${x}${t}</span></label>`;
+const items=n=>rows(n).flatMap(x=>x.m?[]:x.head?x.ids.map(i=>['topics',i]):[[x.k,x.i]]);
+const dayOf={};PLAN.forEach((q,n)=>q.forEach(id=>{const x=blk(id);x&&x.ids.forEach(i=>dayOf[i]=n)}));
+rows(0);ED.forEach((n,e)=>blk('s'+e).ids.forEach(i=>dayOf[i]=n));
+const ALL=Object.keys(dayOf),TOT=ALL.length;let cum=0;const d70=[...Array(18).keys()].find(n=>(cum+=ALL.filter(i=>dayOf[i]===n).length)>=Math.ceil(TOT*.7));
+function render(){
+ const f=document.activeElement&&document.activeElement.dataset,fk=f&&f.k,fi=f&&f.i;
+ const dn=ALL.filter(i=>on('topics',i)).length,p=dn/TOT;
+ if(ready)$('stat').textContent=`${dn} of ${TOT} topics done (${Math.round(p*100)}%). For 70% you need ${Math.max(0,Math.ceil(TOT*.7)-dn)} more.`;
+ $('shade').setAttribute('cx',128+p*170);
+ $('date').textContent=`Day ${day+1}: ${fmt(day,{weekday:'long',day:'numeric',month:'short'})}`;
+ $('info').textContent=day<18?`You pass 70% on Day ${d70+1} (${fmt(d70,{day:'numeric',month:'short'})}). Every topic is planned by Day 18.`:'Mock papers and weak topics.';
+ $('today').innerHTML=rows(day).map(x=>x.m?`<div class="meal"><small>${x.time}</small>${x.t}</div>`:x.head?`<div class="grp"><small>${x.time}</small><b>${x.head}</b>${x.ids.map((id,j)=>chk('topics',id,x.names[j])).join('')}</div>`:chk(x.k,x.i,x.t,`<small>${x.time}</small>`)).join('');
+ $('cal').innerHTML=Array.from({length:21},(_,n)=>{const t=items(n),c=t.filter(a=>on(...a)).length;return`<button data-d="${n}" class="${n===day?'sel':''}" aria-label="${fmt(n,{day:'numeric',month:'long'})}, ${c} of ${t.length} done">${dt(n).getDate()}<i style="width:${c/t.length*100}%"></i></button>`}).join('');
+ $('syl').innerHTML=Object.keys(SYL).map(c=>{let tot=0,got=0;const body=SYL[c][1].map((m,mi)=>{const r=m[3].map((t,ti)=>({id:c+mi+'_'+ti,t})),sh=r.filter(x=>{const d=on('topics',x.id);tot++;got+=d;return filter==='all'||d===(filter==='done')});return sh.map((x,j)=>`<tr>${j?'':`<td rowspan="${sh.length}"><b>${m[0]}</b></td><td rowspan="${sh.length}">${m[1]}<small>${m[2]} hours</small></td>`}<td>${chk('topics',x.id,x.t)}</td><td><button data-d="${dayOf[x.id]}">Day ${dayOf[x.id]+1}, ${fmt(dayOf[x.id],{day:'numeric',month:'short'})}</button></td></tr>`).join('')}).join('');return`<details data-g="${c}" ${open[c]?'open':''}><summary><b>${SYL[c][0]}</b><span>${got} of ${tot} topics done</span></summary><div class="sc"><table><tr><th>Module</th><th>Chapter name</th><th>Topics</th><th>Planned</th></tr>${body}</table></div></details>`}).join('');
+ document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
+ if(fk){const el=document.querySelector(`input[data-k="${fk}"][data-i="${fi}"]`);el&&el.focus({preventScroll:true})}
+}
+document.addEventListener('change',e=>{
+ const {k,i}=e.target.dataset;if(!k)return;
+ const d={...S[k]};e.target.checked?d[i]=true:delete d[i];S[k]=d;render();
+ if(store)queue[k]=(queue[k]||Promise.resolve()).then(()=>store.doc(k).set({...S[k]})).catch(()=>$('save').textContent='That tick was not saved. Check your connection and tick it again.');
+ else try{localStorage.setItem('plan21b',JSON.stringify(S))}catch(_){}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,summary');if(!b)return;
+ if(b.tagName==='SUMMARY'){const d=b.parentElement;open[d.dataset.g]=!d.open;return}
+ if(b.id==='prev')day=Math.max(0,day-1);
+ if(b.id==='next')day=Math.min(20,day+1);
+ if(b.dataset.d){day=+b.dataset.d;$('date').scrollIntoView({behavior:'smooth',block:'center'})}
+ if(b.dataset.f){filter=b.dataset.f;open.M=open.P=open.E=open.A=true}
+ render();
+});
+open.M=open.P=open.E=open.A=true;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const layers=document.querySelectorAll('[data-s]'),deep=document.querySelectorAll('[data-p]');let mx=0,wait=0;
+ const move=()=>{wait=0;
+  layers.forEach(l=>l.style.transform=`translate3d(${mx*(l.dataset.x||0)}px,${Math.min(scrollY,900)*l.dataset.s}px,0)`);
+  deep.forEach(b=>{const x=mx*b.dataset.p*80,y=-scrollY*b.dataset.p;if(b.className==='orb')b.style.transform=`translate3d(${x}px,${y}px,0)`;else b.style.backgroundPosition=`${x}px ${y}px`});
+ };
+ const later=()=>{if(!wait)wait=requestAnimationFrame(move)};
+ addEventListener('scroll',later,{passive:true});
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;later()},{passive:true});
+}
+render();
+(async()=>{
+ let db=null,id=null;
+ try{if(window.claude){db=await claude.use('db');const u=await claude.use('user');id=u&&await u.id()}}catch(_){}
+ if(db&&id){
+  store=db.collection('data/users/'+id);
+  store.onSnapshot(s=>{
+   if(!s.docs.length&&s.metadata&&s.metadata.fromCache)return;
+   S={};s.docs.forEach(d=>S[d.id]={...d.data()});ready=true;$('save').textContent='Your ticks are saved to your account.';render();
+  },()=>$('save').textContent='Saved progress did not load. Reload the page to try again.');
+ }else{
+  try{S=JSON.parse(localStorage.getItem('plan21b'))||{}}catch(_){}
+  ready=true;$('save').textContent='Your ticks are saved in this browser only.';render();
+ }
+})();
+</script>
+</body></html>
